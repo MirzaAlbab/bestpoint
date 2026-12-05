@@ -5,6 +5,7 @@ const app = express();
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
+const { createSessionOptions } = require("./config/session");
 const flash = require("connect-flash");
 const ErrorHandler = require("./utils/ErrorHandler");
 const passport = require("passport");
@@ -28,18 +29,8 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
-app.use(
-  session({
-    secret: "secretcode",
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      httpOnly: true,
-      expires: new Date(Date.now() + 60 * 60 * 1000), // 1 hour
-      maxAge: 60 * 60 * 1000,
-    }, // set secure to true for HTTPS
-  })
-);
+if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1); // Only deploy behind a trusted TLS-terminating proxy.
+app.use(session(createSessionOptions()));
 app.use(flash());
 app.use(passport.initialize());
 app.use(passport.session());
