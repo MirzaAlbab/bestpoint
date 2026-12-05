@@ -25,7 +25,8 @@ cd bestpoint
 ```
 
 ```bash
-npm install
+npm ci
+export SESSION_SECRET="$(openssl rand -hex 32)"
 node app.js
 ```
 
@@ -33,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000). Review `app.js` to change t
 
 ## Development and checks
 
-The `npm test` command is a placeholder. Exercise create, read, update, and delete flows against a disposable development database.
+Run `npm test` for session configuration checks. Exercise create, read, update, and delete flows against a disposable development database.
 
 ## Project structure
 
@@ -48,7 +49,7 @@ The `npm test` command is a placeholder. Exercise create, read, update, and dele
 
 ## Project notes
 
-The source connects to mongodb://127.0.0.1/bestpoints and listens on port 3000. Review session configuration before using it beyond local development.
+Set `SESSION_SECRET` to a private unpredictable value of at least 32 characters (never commit it). Sessions are stored in MongoDB; set `MONGODB_URI` if not using local MongoDB. In production set `NODE_ENV=production`, deploy behind a trusted HTTPS-terminating reverse proxy, and configure proxy trust for your deployment before accepting forwarded headers. Secure cookies require HTTPS. The application still needs CSRF protection for authenticated writes before public deployment.
 
 ## License
 
